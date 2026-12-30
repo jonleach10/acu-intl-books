@@ -335,9 +335,9 @@ describe.skipIf(process.platform === "win32")("launcher scripts (#78, 78c)", { t
       expect(existsSync(scriptTheLauncherRuns(launcher.replaceAll(is, off), home)), off).toBe(false);
   });
 
-  it("install: refuses with the placeholder releases address, and fetches nothing", async () => {
-    const env = scriptEnv();
-    delete (env as Partial<typeof env>).BOOKS_RELEASES;
+  // Never without BOOKS_RELEASES: the script's own address is the real one on GitHub.
+  it("install: refuses the placeholder releases address, and fetches nothing", async () => {
+    const env = { ...scriptEnv(), BOOKS_RELEASES: "https://github.com/OWNER/REPO/releases" };
     const result = await run("bash", [join(LAUNCHER, "install.sh")], env);
     expect(result.code).toBe(1);
     expect(result.out).toContain("this script still has the placeholder releases address.");

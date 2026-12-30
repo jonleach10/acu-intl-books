@@ -23,9 +23,9 @@ main() {
   set -Eeuo pipefail
   umask 077
 
-  # The app's public repo (door 9) is named when #78's part 78e publishes the first release. Only the launcher tests set
+  # The app's public repo (door 9), the one scripts/release/releases-repo.ts names. Only the launcher tests set
   # BOOKS_RELEASES, to a fake host on 127.0.0.1.
-  RELEASES="${BOOKS_RELEASES:-https://github.com/OWNER/REPO/releases}"
+  RELEASES="${BOOKS_RELEASES:-https://github.com/jonleach10/acu-intl-books/releases}"
 
   APP_HOME="$HOME/Library/Application Support/ACU Intl Books"
   APP="$HOME/Applications/ACU Intl Books.app"
