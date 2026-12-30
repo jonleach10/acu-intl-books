@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "728-copy-of-an-amazon-invoice",
+      "setup": "receipts-to-place",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "click", "role": "button", "name": "A Copy" },
+        { "do": "expectText", "text": "What is it a copy of?" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "amazon 22.10" },
+        { "do": "expectText", "text": "Bank lines with a receipt" },
+        { "do": "shot", "name": "728-the-invoice-is-found" },
+        { "do": "click", "role": "button", "name": "It's a Copy of This: Amazon, 22.10.2026" },
+        { "do": "expectText", "text": "Set aside: A copy" },
+        { "do": "expectText", "text": "1 receipt to go" },
+        { "do": "shot", "name": "728-copy-set-aside" },
+        { "do": "click", "role": "button", "name": "Undo: A copy" },
+        { "do": "expectText", "text": "What the undo puts back" },
+        { "do": "click", "role": "button", "name": "Undo Change" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "shot", "name": "728-copy-is-back" }
+      ]
+    }
+  ]
+}

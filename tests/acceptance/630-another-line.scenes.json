@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "630-several-lines-fit",
+      "setup": "receipts-to-place",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "expectText", "text": "More than one bank line fits." },
+        { "do": "shot", "name": "630-several-lines-fit" },
+        { "do": "click", "role": "button", "name": "Pick This Line: Beispiel Drogerie, 27.10.2026, €15.31" },
+        { "do": "expectText", "text": "This is the bank line you picked." },
+        { "do": "expectText", "text": "Beispiel Drogerie_€15.31_27.10.2026.pdf" },
+        { "do": "shot", "name": "630-picked-line-with-its-offer" },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "Filed: Beispiel Drogerie, 27.10.2026, €15.31" },
+        { "do": "expectText", "text": "1 receipt to go" },
+        { "do": "shot", "name": "630-picked-line-filed" }
+      ]
+    },
+    {
+      "name": "630-one-that-couldnt-be-read",
+      "setup": "receipts-to-place",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "More than one bank line fits." },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "No text was found on this receipt." },
+        { "do": "expectText", "text": "Search by the date, the shop or the amount you can see." },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "22.10" },
+        { "do": "expectText", "text": "Mustermarkt" },
+        { "do": "expectText", "text": "It has a receipt already." },
+        { "do": "shot", "name": "630-search-with-a-filled-line" },
+        { "do": "click", "role": "button", "name": "Pick This Line: Mustermarkt, 22.10.2026, €31.15" },
+        { "do": "expectText", "text": "Look at the total on the receipt first." },
+        { "do": "shot", "name": "630-total-to-look-at" }
+      ]
+    },
+    {
+      "name": "630-no-line-fits",
+      "setup": "receipts-to-file",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Another Line" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "24.50" },
+        { "do": "expectText", "text": "No bank line fits." },
+        { "do": "shot", "name": "630-no-line-fits" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "671-not-a-receipt",
+      "setup": "receipts-to-file",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "1 receipt to go" },
+        { "do": "expectText", "text": "What is it?" },
+        { "do": "shot", "name": "671-what-is-it" },
+        { "do": "click", "role": "button", "name": "Not a Receipt" },
+        { "do": "expectText", "text": "1 receipt set aside, 2 left for later." },
+        { "do": "expectText", "text": "Set aside: Not a receipt" },
+        { "do": "shot", "name": "671-not-a-receipt-done" },
+        { "do": "click", "role": "button", "name": "Undo: Not a receipt" },
+        { "do": "expectText", "text": "What the undo puts back" },
+        { "do": "shot", "name": "671-undo-preview" },
+        { "do": "click", "role": "button", "name": "Undo Change" },
+        { "do": "expectText", "text": "Undid 1 change" },
+        { "do": "expectText", "text": "1 receipt to go" },
+        { "do": "shot", "name": "671-back-in-the-pile" }
+      ]
+    },
+    {
+      "name": "671-program-did-not-pay-older",
+      "setup": "receipts-older",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "1 receipt to go" },
+        { "do": "click", "role": "button", "name": "Go Through Older Ones" },
+        { "do": "expectText", "text": "Older receipts: 2 to go" },
+        { "do": "expectText", "text": "What is it?" },
+        { "do": "click", "role": "button", "name": "The Program Didn't Pay" },
+        { "do": "expectText", "text": "Older receipts: 1 to go" },
+        { "do": "expectText", "text": "Set aside: The program didn't pay" },
+        { "do": "shot", "name": "671-older-one-set-aside" },
+        { "do": "click", "role": "button", "name": "Undo: The program didn't pay" },
+        { "do": "expectText", "text": "What the undo puts back" },
+        { "do": "click", "role": "button", "name": "Undo Change" },
+        { "do": "expectText", "text": "Older receipts: 2 to go" },
+        { "do": "shot", "name": "671-older-one-is-back" },
+        { "do": "click", "role": "button", "name": "The Program Didn't Pay" },
+        { "do": "expectText", "text": "Set aside: The program didn't pay" },
+        { "do": "click", "role": "button", "name": "Not a Receipt" },
+        { "do": "expectText", "text": "2 receipts set aside." },
+        { "do": "shot", "name": "671-older-pile-done" }
+      ]
+    },
+    {
+      "name": "671-a-copy",
+      "setup": "receipts-to-place",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "click", "role": "button", "name": "A Copy" },
+        { "do": "expectText", "text": "What is it a copy of?" },
+        { "do": "expectText", "text": "Receipts with no decision yet" },
+        { "do": "shot", "name": "671-copy-of-what" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "bäckerei" },
+        { "do": "expectText", "text": "Bank lines with a receipt" },
+        { "do": "shot", "name": "671-copy-search" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "scan" },
+        { "do": "expectText", "text": "Receipts with no decision yet" },
+        { "do": "click", "role": "button", "name": "It's a Copy of This: Scan from 21.10.2026" },
+        { "do": "expectText", "text": "Set aside: A copy" },
+        { "do": "shot", "name": "671-copy-done" },
+        { "do": "click", "role": "button", "name": "Undo: A copy" },
+        { "do": "expectText", "text": "What the undo puts back" },
+        { "do": "click", "role": "button", "name": "Undo Change" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "shot", "name": "671-copy-is-back" }
+      ]
+    },
+    {
+      "name": "671-beside-a-suggested-line",
+      "setup": "receipts-to-file",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "expectText", "text": "It's Something Else" },
+        { "do": "shot", "name": "671-quiet-way" },
+        { "do": "click", "role": "button", "name": "It's Something Else" },
+        { "do": "expectText", "text": "What is it?" },
+        { "do": "shot", "name": "671-quiet-way-open" }
+      ]
+    },
+    {
+      "name": "671-run-is-going",
+      "setup": "receipts-run-going",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "A run is going. This is saved once it ends." },
+        { "do": "shot", "name": "671-run-is-going" }
+      ]
+    },
+    {
+      "name": "671-refused",
+      "setup": "receipts-save-fails",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "It's Something Else" },
+        { "do": "click", "role": "button", "name": "Not a Receipt" },
+        { "do": "expectText", "text": "This wasn't set aside:" },
+        { "do": "shot", "name": "671-refused" }
+      ]
+    },
+    {
+      "name": "671-stopped-half-way",
+      "setup": "receipts-half-filed",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "It's Something Else" },
+        { "do": "click", "role": "button", "name": "Not a Receipt" },
+        { "do": "expectText", "text": "This one is set aside in part." },
+        { "do": "expectText", "text": "Its item on the Needs attention tab is still open." },
+        { "do": "shot", "name": "671-stopped-half-way" },
+        { "do": "click", "role": "button", "name": "Finish" },
+        { "do": "expectText", "text": "To undo it, open the Runs page." },
+        { "do": "shot", "name": "671-finished-after-stopping" }
+      ]
+    }
+  ]
+}

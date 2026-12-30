@@ -1,0 +1,7 @@
+{
+  "total": 3,
+  "files": {
+    "src/shared/bank-ids.ts": 1,
+    "src/tools/tool-setup/index.ts": 2
+  }
+}

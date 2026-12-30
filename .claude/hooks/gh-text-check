@@ -1,0 +1,16 @@
+#!/bin/sh
+# The gh text check (PreToolUse on Bash, in .claude/settings.json): blocks a gh call whose text the real-data guard
+# refuses. A command that doesn't name gh is let through here, without starting Node. Exit 2 blocks, and any other
+# failure is turned into 2, so the check fails closed. See scripts/guard/gh-hook.ts.
+input="$(cat)" || exit 2
+case "$input" in
+  *gh*) ;;
+  *) exit 0 ;;
+esac
+root="$(cd "$(dirname "$0")/../.." && pwd)" || exit 2
+tsx="$root/node_modules/.bin/tsx"
+if [ ! -x "$tsx" ]; then
+  echo "The gh text check can't run, so the command is blocked: $tsx is missing. Run npm ci in $root." >&2
+  exit 2
+fi
+printf '%s' "$input" | "$tsx" "$root/scripts/guard/gh-hook.ts" || exit 2

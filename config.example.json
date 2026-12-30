@@ -1,0 +1,17 @@
+{
+  "spreadsheetId": "PASTE_THE_ID_FROM_THE_SHEET_URL",
+  "testSpreadsheetId": null,
+  "otherSpreadsheetIds": [],
+  "sharedDriveName": "Demo drive",
+  "testDriveFolder": null,
+  "yearFolderTemplate": "{year} Demo Finances",
+  "monthFolderTemplate": "({n}) {month} {year} Receipts",
+  "vendorName": "Amazon",
+  "matchWindowDays": 3,
+  "legalName": "PASTE_THE_PROGRAMS_LEGAL_NAME",
+  "reportsDir": "~/Documents/Finance reports",
+  "receiptsInboxFolder": "Receipts inbox",
+  "personalCards": [],
+  "toolSpreadsheetId": null,
+  "testToolSpreadsheetId": null
+}

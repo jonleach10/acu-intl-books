@@ -1,0 +1,2 @@
+# Findings gitleaks reports that are not secrets, one fingerprint per line
+# (commit:file:rule:line). Add a line only for a find checked by hand, with why.

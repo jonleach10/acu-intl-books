@@ -1,0 +1,27 @@
+node_modules/
+config.json
+config/vendor-aliases.json
+.secrets
+.profiles
+downloads
+fixtures-private/
+problem-reports
+probes/
+sandbox-output/
+test-run-errors/
+dist/
+release-output/
+# What type checks read and found, in a folder for each tsconfig.json as it stands. Each checkout makes its own: never copy it.
+.typecheck/
+# What lint found in each file, by the file's content, the settings and the versions. Each checkout makes its own too.
+.lint/
+.DS_Store
+.claude/worktrees/
+.env*
+
+# What holds on one Mac only: its folders and its own permissions
+CLAUDE.local.md
+.claude/settings.local.json
+
+# A reviewer's probe tests: vitest runs them where they sit, and no commit takes them
+tests/review-probe-*.test.ts

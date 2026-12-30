@@ -1,0 +1,14 @@
+#!/bin/sh
+# The text-only check (PreToolUse on Bash, in .claude/settings.json): refuses at once a command that only searches or
+# edits text and holds words an "ask" rule stops for, so nobody waits hours for an answer to a search. It refuses, or
+# leaves the call to the rules: a failure here refuses nothing. Without those words Node never starts.
+# See scripts/guard/text-only.ts.
+input="$(cat)" || exit 0
+case "$input" in
+  *--production*) ;;
+  *) exit 0 ;;
+esac
+root="$(cd "$(dirname "$0")/../.." && pwd)" || exit 0
+printf '%s' "$input" | node --import "$root/node_modules/tsx/dist/loader.mjs" "$root/scripts/guard/text-only-hook.ts"
+[ $? -eq 2 ] && exit 2
+exit 0

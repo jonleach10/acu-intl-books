@@ -1,0 +1,24 @@
+{
+  "termHashes": [],
+  "files": [
+    "src/app/web/public/apple-touch-icon.png",
+    "src/app/web/public/icon-192.png",
+    "src/app/web/public/icon-512.png",
+    "tests/fixtures/commerzbank-synthetic.csv",
+    "tests/fixtures/sheet-synthetic.csv"
+  ],
+  "shapeFiles": [
+    "package-lock.json",
+    "tests/bank-ids.test.ts",
+    "tests/blackout.test.ts",
+    "tests/fixtures/commerzbank-synthetic.csv",
+    "tests/gap-export.test.ts",
+    "tests/guard-diff.test.ts",
+    "tests/guard-findings.test.ts",
+    "tests/import-commerzbank.test.ts",
+    "tests/log-format.test.ts",
+    "tests/problem-report-gate.test.ts",
+    "tests/reading.test.ts",
+    "tests/rules-text-check.test.ts"
+  ]
+}

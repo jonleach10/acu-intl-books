@@ -1,0 +1,10 @@
+node_modules/
+downloads/
+fixtures-private/
+.profiles/
+.secrets/
+package-lock.json
+dist/
+# Copies of the books-design-system skill's files, kept byte for byte as the skill has them.
+src/app/web/styles/tokens.css
+src/app/web/styles/components.css

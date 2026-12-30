@@ -1,0 +1,24 @@
+{
+  "tags": ["Example tag", "Another tag"],
+  "vendors": [
+    { "match": "KAUFMUSTER MUSTERSTADT", "vendor": "Kaufmuster", "category": "Groceries" },
+    { "match": "AMAZON PAYMENTS EUROPE", "vendor": "Amazon" },
+    { "match": "AMAZON EU S.A R.L.", "vendor": "Amazon" },
+    { "match": "Account management", "vendor": "Account Management", "category": "Bank Fees" },
+    { "match": "Example Hausmeister GmbH", "vendor": "Example Hausmeister", "category": "Contract Work" },
+    { "match": "Stadtwerke Beispiel", "vendor": "Stadtwerke Beispiel", "category": "Utilities", "creditCategory": "Utilities" },
+    { "match": "SumUp *", "vendor": "SumUp" },
+    {
+      "match": "Beispiel Bus GmbH",
+      "vendor": "Beispiel Bus",
+      "category": "Transport",
+      "tags": [{ "tag": "Example tag", "months": [3, 4, 5] }, { "tag": "Another tag" }]
+    }
+  ],
+  "credits": [
+    { "counterparty": "AMAZON", "category": "refund" },
+    { "counterparty": "FINANZAMT", "category": "refund" },
+    { "text": "Erstattung", "category": "refund" }
+  ],
+  "creditDefault": "PAYMENT"
+}

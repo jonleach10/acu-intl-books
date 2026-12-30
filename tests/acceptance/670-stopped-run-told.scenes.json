@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "670-stopped-run-told-by-a-click",
+      "setup": "receipts-after-a-crash",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "Filed: Beispiel Drogerie, 08.10.2026, €11.23" },
+        { "do": "expectText", "text": "The last run (Mark rows that need no receipt, started by Support" },
+        { "do": "expectText", "text": "What it did is kept." },
+        { "do": "shot", "name": "670-filed-with-the-stopped-run-told" }
+      ]
+    }
+  ]
+}

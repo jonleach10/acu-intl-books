@@ -1,0 +1,11 @@
+#!/bin/sh
+# The real-data guard on the staged change. It runs the guard beside this hook, whatever folder git runs in. See
+# scripts/guard/hook.ts. Node runs it with tsx's loader, not the tsx command: the command opens a local socket, which a
+# sandboxed session refuses, so it could never commit.
+root="$(cd "$(dirname "$0")/.." && pwd)" || exit 2
+loader="$root/node_modules/tsx/dist/loader.mjs"
+if [ ! -f "$loader" ]; then
+  echo "The real-data guard can't run, so git stops: $loader is missing. Run npm ci in $root." >&2
+  exit 2
+fi
+exec node --import "$loader" "$root/scripts/guard/hook.ts" pre-commit "$@"

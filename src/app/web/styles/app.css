@@ -1,0 +1,2834 @@
+/* The app's layout on top of tokens.css and components.css (copies of the books-design-system skill's files,
+   which stay the source of truth). Taken from the approved 13.11 mock-ups' proto.css. Tokens only: no raw
+   colours, radii or shadows. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-x: hidden;
+}
+.app > * {
+  min-width: 0;
+}
+.main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  font-weight: var(--font-weight-regular);
+  color: var(--text-heading);
+}
+h2 {
+  font-size: var(--text-card-title);
+  margin: 0;
+}
+p {
+  margin: 0 0 var(--spacing-12);
+}
+.stack-lg > * + * {
+  margin-top: var(--spacing-24);
+}
+
+/* Sidebar */
+.sidebar__crest .crest-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-muted-brass);
+  border-radius: var(--radius-pill);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+.sidebar__crest .label {
+  color: var(--text-on-nav-muted);
+}
+@media (max-width: 900px) {
+  /* On a page shorter than the window, the space left goes under the page and not into the menu on top */
+  .app {
+    grid-template-rows: auto 1fr;
+  }
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: var(--spacing-12) var(--spacing-16);
+  }
+  .sidebar__crest {
+    display: none;
+  }
+  .nav-item {
+    padding: var(--spacing-4) var(--spacing-8);
+    font-size: var(--text-small);
+  }
+}
+
+/* Page head */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-24);
+}
+.page-head .title {
+  font-size: 44px;
+}
+@media (max-width: 900px) {
+  .page-head .title {
+    font-size: 34px;
+  }
+}
+.lede {
+  max-width: 64ch;
+  color: var(--text-muted);
+}
+
+/* Tables that turn into stacked cards on a phone */
+.table .num {
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .table--stack thead {
+    display: none;
+  }
+  .table--stack,
+  .table--stack tbody,
+  .table--stack tr,
+  .table--stack td {
+    display: block;
+    width: 100%;
+  }
+  .table--stack tr {
+    padding: var(--spacing-8) 0;
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+  .table--stack td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-12);
+    padding: var(--spacing-4) 0;
+    border: 0;
+    text-align: right;
+  }
+  /* The label keeps its words whole, and a long value wraps beside it */
+  .table--stack td > span {
+    min-width: 0;
+  }
+  .table--stack td::before {
+    flex: none;
+    overflow-wrap: normal;
+    content: attr(data-label);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+  }
+  /* With no column of numbers, the values are words: they start on one line beside the labels and read from the left */
+  .table--stack:not(:has(.num)) td {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .table--stack:not(:has(.num)) td::before {
+    flex-basis: 9rem;
+  }
+}
+
+/* Notices: chocolate text with a leading symbol, no red */
+.notice {
+  padding: var(--spacing-12) var(--spacing-16);
+  border-left: 2px solid var(--rule-brass);
+  background: var(--surface-card);
+  color: var(--text-heading);
+}
+.notice::before {
+  content: "→ ";
+}
+.muted-note {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* Beside a sentence, never as wide as the column it stands in */
+.report-button {
+  justify-self: start;
+}
+.btn:has(+ .report-button) {
+  margin: 0 var(--spacing-8) var(--spacing-8) 0;
+}
+.receipts > .report-button {
+  margin-bottom: var(--spacing-16);
+}
+
+/* The read-only banner while a run holds the lock: across the top of every screen */
+.workspace {
+  min-width: 0;
+}
+.run-banner {
+  margin: 0;
+  padding: var(--spacing-12) var(--spacing-32);
+  border-bottom: 1px solid var(--rule-brass);
+  background: var(--surface-card);
+  color: var(--text-heading);
+}
+.run-banner::before {
+  content: "→ ";
+}
+@media (max-width: 900px) {
+  .run-banner {
+    padding: var(--spacing-12) var(--spacing-16);
+  }
+}
+
+/* The run panel: Start and Stop, the step it is on, and what it did */
+.run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+}
+.run-progress {
+  margin-bottom: var(--spacing-12);
+}
+.run-progress p {
+  margin-bottom: var(--spacing-8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-progress .progress > span {
+    transition: width 0.3s ease-out;
+  }
+}
+/* A finished run's full bar, until it goes: at once, with nothing moving. A shot skips to the end of it */
+.run-progress--goes {
+  animation: run-bar-goes step-end forwards;
+}
+@keyframes run-bar-goes {
+  to {
+    display: none;
+  }
+}
+.run-lines {
+  margin: var(--spacing-12) 0 0;
+  padding: var(--spacing-12) 0 0;
+  border-top: 1px solid var(--rule-hairline);
+  list-style: none;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+/* The stuck panel: under the notice that says what happened, on the same brass line, so the two read as one. What is
+   stuck comes first and largest; what was done and what still works sit side by side under it. */
+.stuck {
+  padding: var(--spacing-4) var(--spacing-16) var(--spacing-16);
+  border-left: 2px solid var(--rule-brass);
+  background: var(--surface-card);
+  margin-bottom: var(--spacing-16);
+}
+.stuck-live:not(:empty) {
+  margin-top: calc(-1 * var(--spacing-12));
+}
+.stack-lg > .stuck-live:empty {
+  margin-top: 0;
+}
+.stack-lg > .notice + .stuck-live:not(:empty) {
+  margin-top: 0;
+}
+.stack-lg > .notice:has(+ .stuck-live:not(:empty)) {
+  margin-bottom: 0;
+}
+.stuck__title {
+  margin: 0 0 var(--spacing-4);
+  font-size: 20px;
+  line-height: var(--leading-card-title);
+}
+.stuck__blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--spacing-12) var(--spacing-24);
+  max-width: 88ch;
+  margin: 0 0 var(--spacing-16);
+}
+/* The sentence between them is left out when the notice above says it */
+.stuck__title + .stuck__blocks {
+  margin-top: var(--spacing-12);
+}
+.stuck__blocks dd {
+  margin: var(--spacing-4) 0 0;
+}
+
+/* Report a Problem: one column to read down, from who support is to the report and where it went */
+.report-page > * {
+  max-width: 820px;
+}
+.report-page .title:focus,
+.report-page .card-title:focus,
+.report-names__name:focus {
+  outline: none;
+}
+.report-page .title:focus-visible,
+.report-page .card-title:focus-visible,
+.report-names__name:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+.report-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-12);
+  margin: 0;
+}
+.report-about {
+  margin-bottom: var(--spacing-20);
+}
+.report-about p {
+  margin-bottom: var(--spacing-8);
+}
+.report-about__title {
+  display: block;
+  color: var(--text-heading);
+  font-size: 18px;
+}
+.report-about__include {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  cursor: pointer;
+}
+.report-about__include input {
+  accent-color: var(--color-riding-green);
+}
+.report-about__include input:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.report-page .lede {
+  margin-top: var(--spacing-8);
+}
+.report-words {
+  margin-bottom: var(--spacing-16);
+}
+.report-words label {
+  color: var(--text-heading);
+  font-size: 18px;
+}
+.report-words .muted-note {
+  margin-bottom: var(--spacing-8);
+}
+.report-words textarea {
+  display: block;
+  resize: vertical;
+  background: var(--surface-canvas);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+.report-words:last-child {
+  margin-bottom: 0;
+}
+/* Under Show the Report: why it is unavailable */
+.report-needs {
+  margin: var(--spacing-8) 0 0;
+}
+.report-page .run-actions {
+  align-items: center;
+  margin-bottom: 0;
+}
+/* What a screen reader says and the screen already shows another way */
+.only-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.report-text {
+  margin: 0 0 var(--spacing-16);
+  padding: var(--spacing-16);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-canvas);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.report-text--old {
+  color: var(--text-muted);
+}
+.report-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--spacing-8) var(--spacing-24);
+  margin: 0 0 var(--spacing-20);
+}
+.report-facts dd {
+  margin: 0;
+}
+.report-no-draft {
+  margin: var(--spacing-12) 0 0;
+}
+/* One row a report: its name, the one thing to do next at the end of the line, and under both what came of Send Again */
+.report-names {
+  margin: var(--spacing-12) 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-hairline);
+  list-style: none;
+}
+.report-names li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-4) var(--spacing-16);
+  padding: var(--spacing-8) 0;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+.report-names p {
+  margin: 0;
+}
+.report-names__said {
+  grid-column: 1 / -1;
+  font-size: var(--text-small);
+  color: var(--text-heading);
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Settings: one quiet list to read down, with the headings in a column of their own beside it */
+.settings-page > * {
+  max-width: 960px;
+}
+.settings-app {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--text-heading);
+}
+.settings-app + .settings-app {
+  margin-top: var(--spacing-8);
+}
+/* The button keeps its place at the edge it stands at, and "Loading settings..." comes on its other side */
+.settings-read {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+@media (max-width: 900px) {
+  .settings-read {
+    flex-direction: row;
+  }
+}
+.settings-notice h2 {
+  margin-bottom: var(--spacing-8);
+}
+.settings-notice:has(h2)::before {
+  content: none;
+}
+.settings-notice > p {
+  margin: 0;
+}
+.settings-notice:not(:has(h2)) > p {
+  display: inline;
+}
+.settings-notice > p + p {
+  margin-top: var(--spacing-8);
+}
+.settings-section {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--spacing-8) var(--spacing-24);
+  padding: var(--spacing-16) 0 var(--spacing-24);
+  border-top: 1px solid var(--rule-brass);
+}
+.settings-section > h2 {
+  font-size: 20px;
+  line-height: var(--leading-card-title);
+  padding-top: var(--spacing-4);
+}
+/* Support's way to another tool spreadsheet, under the settings */
+.settings-change {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-12);
+}
+.settings-change > p {
+  margin: 0;
+}
+.settings-rows {
+  margin: 0;
+}
+.settings-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-24);
+  padding: var(--spacing-4) 0;
+}
+.settings-rows > div + div {
+  border-top: 1px solid var(--rule-hairline);
+}
+.settings-rows dt {
+  color: var(--text-muted);
+}
+.settings-rows dd {
+  margin: 0;
+}
+/* "Needs fixing", where a value would stand: the Needs You tint under the words, so it isn't read past as a value */
+.settings-wrong {
+  padding: 0 var(--spacing-8);
+  border-radius: var(--radius-control);
+  background: var(--state-needs);
+  color: var(--text-primary);
+}
+@media (max-width: 900px) {
+  .settings-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The Amazon banner on the months screen: a notice with its button beside the text */
+.amazon-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+.amazon-banner::before {
+  content: none;
+}
+.amazon-banner__text {
+  flex: 1 1 36ch;
+}
+.amazon-banner__text > p:first-child::before {
+  content: "→ ";
+}
+.amazon-banner__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* The dialog when Amazon is signed out at Start: the design system's .modal */
+.amazon-dialog {
+  width: min(560px, calc(100vw - 2 * var(--spacing-16)));
+  padding: var(--spacing-24);
+  color: var(--text-primary);
+}
+.amazon-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-espresso) 32%, transparent);
+}
+.amazon-dialog h2 {
+  margin-bottom: var(--spacing-12);
+}
+.amazon-dialog__actions {
+  margin: var(--spacing-20) 0 0;
+}
+.amt {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The months screen's tiles: the scope and Read Again above the count tiles; a month's page has its buttons the same */
+.tiles-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+}
+.tiles-head .label {
+  margin: 0;
+}
+.tiles-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+/* A month's name is a button that reads as a link: it opens the month's page */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+/* A gap with no row, under its month's name */
+.month-note {
+  display: block;
+  margin-top: var(--spacing-4);
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+/* A month's name and its notes stay together, also when the table stacks */
+.month-cell {
+  display: block;
+}
+/* The sidebar's count of items that need the admin, at the end of the Months link */
+.nav-item__count {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted-brass);
+}
+/* A page's title takes the focus when a click changed the page under it */
+.page-title:focus {
+  outline: none;
+}
+.page-title:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+
+/* A month's page. How much is left comes first and largest, over a bar as wide as the page. */
+.finish__words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--spacing-12);
+  margin: 0 0 var(--spacing-8);
+  color: var(--text-muted);
+}
+.finish__big {
+  color: var(--text-heading);
+  font-size: var(--text-stat);
+  font-variant-numeric: lining-nums;
+  line-height: var(--leading-card-title);
+}
+.finish__lines {
+  margin: var(--spacing-8) 0 0;
+}
+/* The desk: the month's page of bank lines, and the loose receipts beside it */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: var(--spacing-24);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Ledger paper: the rules run to the page's edges, and a double brass line parts the dates from the lines. The columns
+   keep their widths, so nothing moves when a receipt is picked. */
+.ledger {
+  padding: 0;
+  overflow: hidden;
+}
+.ledger.card--brass {
+  padding: 6px;
+}
+.ledger .table {
+  table-layout: fixed;
+}
+.ledger .table th,
+.ledger .table td {
+  padding: 10px var(--spacing-8);
+  vertical-align: baseline;
+}
+.ledger .table tr > :first-child {
+  padding-left: var(--spacing-16);
+}
+.ledger .table tbody:last-child > tr:last-child > td {
+  border-bottom: 0;
+}
+.ledger__date {
+  width: 108px;
+}
+.ledger .table .ledger__date {
+  border-right: 3px double var(--rule-brass);
+}
+.ledger__line {
+  padding-left: var(--spacing-12);
+}
+.ledger__amount {
+  width: 92px;
+}
+.ledger__category {
+  width: 120px;
+}
+.ledger__receipt {
+  width: 152px;
+}
+.ledger .month-note {
+  margin-top: 0;
+}
+/* A gap is a hole cut in the page: the canvas shows through it */
+.hole {
+  display: inline-block;
+  padding: 3px var(--spacing-8);
+  border: 1px dashed var(--color-chocolate-leather);
+  border-radius: var(--radius-control);
+  background: var(--surface-canvas);
+  color: var(--text-heading);
+  font-size: var(--text-small);
+  line-height: var(--leading-card-title);
+  white-space: nowrap;
+}
+/* Under what the cell holds already, on a line that has no gap */
+:not(.ledger__head) + .hole--fits {
+  margin-top: var(--spacing-4);
+}
+.hole--fits {
+  border-style: solid;
+  border-color: var(--color-classic-navy);
+  background: var(--tag-blue);
+  color: var(--text-link);
+  white-space: normal;
+}
+.table tbody tr.ledger__marked {
+  background: var(--surface-highlight);
+}
+/* An open list of Categories may hang over the page's edge */
+.ledger:has(.combo__list) {
+  overflow: visible;
+}
+/* The lines that ask nothing of the admin now */
+.ledger__quiet {
+  color: var(--text-muted);
+}
+.ledger__fold {
+  cursor: pointer;
+}
+.fold-button::before {
+  content: "▾";
+  display: inline-block;
+  margin-right: var(--spacing-8);
+  transform: rotate(-90deg);
+}
+.fold-button[aria-expanded="true"]::before {
+  transform: none;
+}
+.ledger__note {
+  margin-left: var(--spacing-8);
+  font-size: var(--text-small);
+}
+/* A cell's own head, there only once the columns' heads aren't */
+.ledger__head {
+  display: none;
+}
+/* Too narrow for five columns: the line's name and amount, then its date, Category and receipt under them */
+@media (max-width: 640px) {
+  .ledger thead {
+    display: none;
+  }
+  .ledger .table,
+  .ledger .table tbody {
+    display: block;
+  }
+  .ledger .table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-4) var(--spacing-12);
+    padding: var(--spacing-12) var(--spacing-16);
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+  .ledger .table tbody tr > td.ledger__date,
+  .ledger .table tr > :first-child,
+  .ledger .table tbody tr > td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .ledger .table .ledger__line {
+    order: -2;
+    flex: 1 1 60%;
+  }
+  .ledger .table .ledger__amount {
+    order: -1;
+  }
+  .ledger__head {
+    display: inline;
+    margin-right: var(--spacing-8);
+    font-size: var(--text-label);
+    font-family: var(--font-serif);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  :not(.ledger__head) + .hole--fits {
+    margin: 0 0 0 var(--spacing-8);
+  }
+  /* These read for themselves on the screen, so their heads are only spoken */
+  .ledger__date .ledger__head,
+  .ledger__line .ledger__head,
+  .ledger__amount .ledger__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ledger .table td:empty {
+    display: none;
+  }
+}
+
+/* A finished year: a bound book under the open months, which opens to a calendar of its months */
+.shelf__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-16);
+  margin-bottom: var(--spacing-12);
+}
+.shelf__head h2 {
+  font-size: var(--text-label);
+}
+.year {
+  padding: 0;
+  overflow: hidden;
+}
+.year__spine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-24);
+  cursor: pointer;
+}
+.year__name {
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+  font-variant-numeric: lining-nums;
+}
+.year__name::before {
+  font-size: var(--text-body);
+  vertical-align: 3px;
+}
+.year__loading {
+  margin: 0;
+  padding: 0 var(--spacing-24) var(--spacing-16);
+}
+.year__months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px 0 0;
+  list-style: none;
+  border-top: 3px double var(--rule-brass);
+  background: var(--rule-hairline);
+}
+.year__months li {
+  padding: var(--spacing-12) var(--spacing-24);
+  background: var(--surface-card);
+}
+.year__months .link {
+  font-size: 18px;
+}
+.year__months .month-note {
+  margin-top: 0;
+}
+.year .notice {
+  margin: 0;
+  border-left: 0;
+  border-top: 3px double var(--rule-brass);
+  padding: var(--spacing-16) var(--spacing-24);
+}
+/* The arrow stands before the sentence, and the buttons are level under it */
+.year__failure::before {
+  content: none;
+}
+.year__failure > p::before {
+  content: "→ ";
+}
+.year__failure .btn {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .year__months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .year__months li,
+  .year__spine {
+    padding-left: var(--spacing-16);
+    padding-right: var(--spacing-16);
+  }
+}
+
+/* Slips of paper: a loose receipt has the torn edge of one off a till roll */
+.slips__head {
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--text-label);
+}
+.slips {
+  display: grid;
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.desk .slips,
+.slips--row {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr));
+  align-items: start;
+}
+.slips--row {
+  margin-top: var(--spacing-12);
+}
+.slip {
+  --slip-paper: var(--surface-card);
+  --slip-edge: var(--rule-hairline);
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12) var(--spacing-16) var(--spacing-16);
+  border: 1px solid var(--slip-edge);
+  background: var(--slip-paper);
+}
+.slip--open {
+  --slip-paper: var(--surface-highlight);
+  --slip-edge: var(--color-faded-blue);
+}
+/* The edge is the slip cut to teeth, with the paper cut the same a hair inside it */
+.slip--torn {
+  --teeth: conic-gradient(from -45deg at bottom, transparent, var(--color-espresso) 1deg 89deg, transparent 90deg) top /
+    14px calc(100% + 1px) repeat-x;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: var(--spacing-24);
+  border: 0;
+  background: var(--slip-edge);
+  mask: var(--teeth);
+}
+.slip--torn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 1px 1.5px;
+  background: var(--slip-paper);
+  mask: var(--teeth);
+}
+/* A picked receipt is held out towards the page it may go in */
+@media (min-width: 1101px) {
+  .slip--torn.slip--open {
+    margin-left: calc(-1 * var(--spacing-12));
+    margin-right: var(--spacing-12);
+  }
+}
+.slip__name {
+  font-size: 18px;
+  line-height: var(--leading-card-title);
+}
+.slip p,
+.item-details p {
+  margin: 0;
+}
+.item-details {
+  display: grid;
+  gap: var(--spacing-12);
+}
+.item-details dl {
+  display: grid;
+  gap: var(--spacing-8) var(--spacing-32);
+  margin: 0;
+  text-align: left;
+}
+.item-details dd {
+  margin: 0;
+}
+.run-details .item-details dl {
+  display: flex;
+  flex-wrap: wrap;
+}
+.slip .item-details {
+  margin-top: var(--spacing-8);
+}
+.slip__details {
+  width: 100%;
+}
+/* What can be done with an opened item: its labels as a row of choices, then the buttons, or the step one opened */
+.item-labels,
+.item-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+.item-labels > .label,
+.item-labels__hint,
+.item-tabs > .label {
+  flex-basis: 100%;
+}
+/* The items of one bank line: links to each, and the one that shows is plain over a brass rule */
+.item-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-20);
+}
+.item-tab[aria-pressed="true"] {
+  border-bottom: 2px solid var(--rule-brass);
+  color: var(--text-heading);
+  text-decoration: none;
+  cursor: default;
+}
+.choice {
+  padding: 3px var(--spacing-12);
+  border: 1px solid var(--rule-brass);
+  border-radius: var(--radius-control);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  text-align: left;
+  cursor: pointer;
+}
+.choice[aria-pressed="true"] {
+  border-color: var(--color-chocolate-leather);
+  background: var(--tag-brass);
+  color: var(--text-heading);
+  cursor: default;
+}
+.choice[aria-pressed="false"]:not([aria-disabled="true"]):hover {
+  background: var(--surface-highlight);
+}
+.choice[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.choice:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.item-details .item-end {
+  padding: var(--spacing-8) var(--spacing-12);
+}
+.item-end:focus {
+  outline: none;
+}
+.item-end:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.item-again {
+  margin-top: var(--spacing-8);
+}
+.item-details .item-step {
+  display: grid;
+  gap: var(--spacing-8);
+  max-width: 72ch;
+  margin: 0;
+}
+.slip .item-step {
+  padding: var(--spacing-12);
+}
+.item-details .item-step .undo-box__title,
+.item-details .item-step .undo-list {
+  margin: 0;
+}
+.item-step textarea {
+  display: block;
+  resize: vertical;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+.item-apart .item-details {
+  margin-top: var(--spacing-12);
+}
+.item-apart .item-details dl {
+  display: flex;
+  flex-wrap: wrap;
+}
+/* A month's cash, opened, on the month's page and on the Cash page: the withdrawals as a small table, with what used each
+   one set in under it, then plain lists. In a ledger it stands inside a cell, whose own rules it has to put back. */
+.cash {
+  display: grid;
+  gap: var(--spacing-24);
+  max-width: 760px;
+  text-align: left;
+}
+.cash h3 {
+  margin: 0 0 var(--spacing-4);
+}
+.cash p {
+  margin: var(--spacing-8) 0 0;
+}
+.cash .cash__table {
+  table-layout: fixed;
+}
+.cash .cash__table th,
+.cash .cash__table td {
+  padding: var(--spacing-8);
+  vertical-align: baseline;
+}
+.cash .cash__table tr > :first-child {
+  padding-left: 0;
+}
+.cash .cash__table tr > :last-child {
+  padding-right: 0;
+}
+.cash .cash__table tbody tr:hover {
+  background: none;
+}
+.cash .cash__table .num {
+  width: 104px;
+}
+.cash .cash__table .cash__date {
+  width: 108px;
+}
+.cash .cash__table .cash__use td {
+  padding-top: var(--spacing-4);
+  padding-bottom: var(--spacing-4);
+  border-bottom-color: transparent;
+}
+.cash .cash__table .cash__use > :first-child {
+  padding-left: var(--spacing-24);
+}
+.cash .cash__table .cash__from:not(:first-child) > td,
+.cash .cash__table .cash__together > td {
+  border-top: 1px solid var(--rule-hairline);
+}
+.cash .cash__table tr:last-child > td {
+  border-bottom: 0;
+}
+.cash__together {
+  color: var(--text-heading);
+}
+.cash__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cash__lines li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-16);
+  padding: var(--spacing-8) 0;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+.cash__lines .cash__name {
+  flex: 1;
+  min-width: 0;
+}
+.cash__amount {
+  min-width: 88px;
+  text-align: right;
+}
+/* Too narrow for five columns: the withdrawal and its date, then its three sums under them, each with its own head */
+@media (max-width: 640px) {
+  .cash .cash__table,
+  .cash .cash__table tbody {
+    display: block;
+  }
+  .cash .cash__table thead {
+    display: none;
+  }
+  .cash .cash__table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-4) var(--spacing-8);
+    padding: var(--spacing-8) 0;
+    border: 0;
+  }
+  .cash .cash__table tbody tr > td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .cash .cash__table .cash__from:not(:first-child),
+  .cash .cash__table .cash__together {
+    border-top: 1px solid var(--rule-hairline);
+  }
+  .cash .cash__table .cash__from:not(:first-child) > td,
+  .cash .cash__table .cash__together > td {
+    border-top: 0;
+  }
+  .cash .cash__table tbody tr > .cash__name {
+    grid-column: span 2;
+  }
+  /* It has no date beside it, and a sum would take that place */
+  .cash .cash__table tbody .cash__together > .cash__name {
+    grid-column: 1 / -1;
+  }
+  .cash .cash__table tbody tr > .cash__date {
+    width: auto;
+    text-align: right;
+  }
+  .cash .cash__table tbody tr > .num {
+    width: auto;
+    text-align: left;
+  }
+  .cash .cash__table tbody tr > .num:last-child {
+    text-align: right;
+  }
+  .cash .cash__table .num[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .cash .cash__table tbody .cash__use {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: var(--spacing-4) 0 var(--spacing-4) var(--spacing-20);
+  }
+  .cash .cash__table tbody .cash__use > td.cash__name {
+    grid-column: auto;
+    padding-left: 0;
+  }
+  .cash .cash__table tbody .cash__use > td:empty,
+  .cash .cash__table tbody .cash__together > td:empty {
+    display: none;
+  }
+}
+
+/* The bank's withdrawals that aren't on the Cash tab: a small table, each with what it still needs under it, then the
+   balance beside the button that changes it */
+.cash-waiting {
+  display: grid;
+  gap: var(--spacing-12);
+}
+.cash-waiting > p,
+.cash-waiting > .undo-list {
+  margin: 0;
+  max-width: 88ch;
+}
+.cash-waiting .item-step {
+  display: grid;
+  gap: var(--spacing-12);
+  max-width: 760px;
+  margin: 0;
+}
+.cash-waiting .item-step .undo-box__title,
+.cash-waiting .item-step .undo-list {
+  margin: 0;
+}
+.cash-waiting__table {
+  max-width: 760px;
+  table-layout: fixed;
+}
+.cash-waiting .cash-waiting__table th,
+.cash-waiting .cash-waiting__table td {
+  padding: var(--spacing-8);
+}
+.cash-waiting .cash-waiting__table tbody tr:hover {
+  background: none;
+}
+.cash-waiting .cash-waiting__table .cash-waiting__row--more > td {
+  border-bottom-color: transparent;
+}
+.cash-waiting .cash-waiting__table .cash-waiting__more > td {
+  padding-top: 0;
+}
+.cash-waiting__more p {
+  margin: 0;
+  max-width: 72ch;
+}
+.cash-waiting__table .cash-waiting__select {
+  width: 32px;
+  padding-left: 0;
+}
+.cash-waiting__select input {
+  accent-color: var(--color-riding-green);
+}
+.cash-waiting__select input[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cash-waiting__select input:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.cash-waiting__cash {
+  width: 104px;
+  text-align: right;
+}
+.cash-waiting__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-16) var(--spacing-32);
+  max-width: 760px;
+}
+.cash-waiting__balances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12) var(--spacing-32);
+  margin: 0;
+}
+.cash-waiting__balances dd {
+  margin: 0;
+  font-size: var(--text-body);
+}
+/* Too narrow for five columns: the date beside its box, then the three amounts under it, each with its own head */
+@media (max-width: 640px) {
+  .cash-waiting__table,
+  .cash-waiting__table tbody {
+    display: block;
+  }
+  .cash-waiting__table thead {
+    display: none;
+  }
+  .cash-waiting .cash-waiting__table tbody tr {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-4) var(--spacing-8);
+    padding: var(--spacing-12) 0;
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+  .cash-waiting .cash-waiting__table tbody .cash-waiting__row--more {
+    padding-bottom: var(--spacing-4);
+    border-bottom: 0;
+  }
+  .cash-waiting .cash-waiting__table tbody .cash-waiting__more {
+    padding-top: 0;
+  }
+  .cash-waiting .cash-waiting__table tbody tr > td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .cash-waiting__table tbody tr > td:nth-child(2) {
+    grid-column: 2 / -1;
+  }
+  .cash-waiting__table tbody tr > td[data-label]:nth-child(3) {
+    grid-column: 2;
+  }
+  .cash-waiting .cash-waiting__table tbody tr > .num {
+    text-align: left;
+  }
+  .cash-waiting__table .num[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .cash-waiting__cash {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* The Cash page: a line for each month, and what its cash is made of under it once it is open */
+.cash-months {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cash-months > li + li {
+  border-top: 1px solid var(--rule-hairline);
+}
+.cash-months__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-16);
+  padding: var(--spacing-12) 0;
+}
+.cash-months__name {
+  flex: 0 0 184px;
+  font-size: 18px;
+}
+.cash-months__says {
+  flex: 1 1 260px;
+}
+.cash-months__opened {
+  display: grid;
+  gap: var(--spacing-12);
+  padding: var(--spacing-4) 0 var(--spacing-24);
+}
+.cash-months__opened > p {
+  margin: 0;
+}
+
+/* An opened bank line: its Category and Tag, and beside them what its item says and offers */
+.line-opened {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--spacing-20) var(--spacing-32);
+  align-items: start;
+  text-align: left;
+}
+.line-form {
+  display: grid;
+  gap: var(--spacing-12);
+  /* About as tall as it gets, so that what is under it stays where it is once the line is read */
+  min-height: 118px;
+  align-content: start;
+  color: var(--text-primary);
+}
+.line-form p {
+  margin: 0;
+}
+.line-form .item-end {
+  padding: var(--spacing-8) var(--spacing-12);
+}
+.line-form:focus {
+  outline: none;
+}
+.line-form:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+.line-form__note {
+  flex-basis: 100%;
+}
+/* What a save did, with its undo beside it */
+.line-form__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8) var(--spacing-16);
+}
+.line-form__end:empty {
+  display: none;
+}
+.run-details .line-form .item-step {
+  display: grid;
+  gap: var(--spacing-8);
+}
+.line-form .item-step .undo-box__title,
+.line-form .item-step .undo-list {
+  margin: 0;
+}
+.line-form__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-12) var(--spacing-32);
+}
+.line-form__fields > .combo {
+  flex: 0 1 280px;
+}
+.line-form__tags {
+  flex: 1 1 240px;
+}
+.line-form__rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-8) var(--spacing-12);
+}
+/* The vendor rule a save may be worth, under the form and parted from it: the line is saved, and this is another question */
+.line-form__and-offer {
+  display: grid;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+.rule-offer,
+.rule-offer__question,
+.rule-offer__lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-12);
+  color: var(--text-primary);
+}
+.rule-offer:not(:has(> :not(:empty))) {
+  display: none;
+}
+.rule-offer p,
+.rule-offer__lines .undo-list {
+  margin: 0;
+}
+.rule-offer__all {
+  margin-top: var(--spacing-8);
+}
+.rule-offer__question {
+  max-width: 72ch;
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--rule-brass);
+}
+.rule-offer .item-end {
+  padding: var(--spacing-8) var(--spacing-12);
+}
+.rule-offer .link[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* That a rule is looked for, and what came of it. It keeps its line once it has nothing to say, so that nothing moves. */
+.rule-offer__quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-12);
+  min-height: 1lh;
+}
+/* What the fields held before, until the new count is here */
+.rule-offer__lines--old {
+  opacity: 0.45;
+}
+.rule-offer .item-step {
+  display: grid;
+  gap: var(--spacing-8);
+}
+.rule-offer .item-step .undo-box__title,
+.rule-offer .item-step .undo-list {
+  margin: 0;
+}
+/* A tag that is on has a tick too, so that it isn't told by its tint alone */
+.line-form__tag[aria-pressed="true"] {
+  cursor: pointer;
+}
+.line-form__tag[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+/* The Category field: a text field, with the list that fits what is typed hanging under it */
+.combo {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.combo__box {
+  position: relative;
+}
+.combo__input {
+  padding-right: var(--spacing-32);
+  background: var(--surface-canvas);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+}
+.combo__box::after {
+  content: "▾";
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-12);
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.combo__list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  right: 0;
+  max-height: 264px;
+  margin: 0;
+  padding: var(--spacing-4) 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.combo__option {
+  padding: var(--spacing-4) var(--spacing-12);
+  cursor: pointer;
+}
+.combo__option--on {
+  color: var(--text-link);
+}
+/* The words after it say the same to a screen reader */
+.combo__option--on::after {
+  content: " ✓";
+  content: " ✓" / "";
+}
+.combo__option--active,
+.combo__option:hover {
+  background: var(--surface-highlight);
+}
+.combo__none:empty {
+  display: none;
+}
+/* A bank line with no receipt: the question under what its item says, then the form's card, as wide as the page */
+.receipt-form {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--spacing-12);
+  color: var(--text-primary);
+}
+.receipt-form p,
+.form-card p {
+  margin: 0;
+}
+.receipt-form__ask {
+  display: grid;
+  gap: var(--spacing-8);
+}
+.receipt-form__question {
+  color: var(--text-heading);
+  font-size: 20px;
+  line-height: var(--leading-card-title);
+}
+.receipt-form__question:focus {
+  outline: none;
+}
+.receipt-form__question:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+/* Out of the grid while they say nothing, and still there: a screen reader says only what is put into a region that is. */
+.receipt-form p:empty,
+.form-card p:empty {
+  position: absolute;
+}
+.run-details .form-card,
+.form-card {
+  display: grid;
+  gap: var(--spacing-12);
+  margin: 0;
+}
+.form-card .undo-box__title,
+.form-card .undo-list {
+  margin: 0;
+}
+.form-card .item-end {
+  padding: var(--spacing-8) var(--spacing-12);
+}
+.form-card .item-step {
+  display: grid;
+  gap: var(--spacing-8);
+}
+.form-card > .item-buttons:empty {
+  display: none;
+}
+.form-card__files,
+.form-card__second {
+  color: var(--text-heading);
+}
+.form-card__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--spacing-8) var(--spacing-16);
+  margin: 0;
+}
+.form-card__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.form-card__fields {
+  display: grid;
+  gap: var(--spacing-12);
+}
+/* Several forms at once: a tick before the date, the bar that makes the ticked lines' forms, and their cards */
+.ledger:has(.tick) .ledger__date {
+  width: 148px;
+  white-space: nowrap;
+}
+.ledger:has(.tick) .table tbody td.ledger__date:not(:has(.tick)) {
+  padding-left: calc(var(--spacing-16) + 28px);
+}
+.finish__words:focus {
+  outline: none;
+}
+.finish__words:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+/* The label is what takes the click, and it is larger than the box */
+.tick {
+  display: inline-block;
+  margin: calc(-1 * var(--spacing-8)) 4px calc(-1 * var(--spacing-8)) calc(-1 * var(--spacing-8));
+  padding: var(--spacing-8);
+  cursor: pointer;
+}
+.tick input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: -3px;
+  accent-color: var(--color-riding-green);
+  cursor: pointer;
+}
+.tick input:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.make-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8) var(--spacing-16);
+}
+.make-bar p {
+  margin: 0;
+}
+.ledger .make-bar {
+  padding: var(--spacing-12) var(--spacing-16);
+  border-top: 1px solid var(--rule-brass);
+}
+.form-cards {
+  display: grid;
+  gap: var(--spacing-16);
+}
+.form-cards p {
+  margin: 0;
+}
+.form-cards__apart {
+  padding: var(--spacing-12) var(--spacing-16);
+  border-left: 2px solid var(--rule-brass);
+  background: var(--surface-card);
+}
+.form-cards__apart h3 {
+  margin: 0;
+}
+.form-cards__apart ul {
+  display: grid;
+  gap: var(--spacing-12);
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.form-cards > .form-card {
+  margin: 0;
+  background: var(--surface-card);
+}
+.form-cards > .form-card .input {
+  background: var(--surface-canvas);
+}
+.form-cards > .make-bar {
+  justify-content: flex-start;
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--rule-brass);
+}
+.link[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .ledger:has(.tick) .table tbody td.ledger__date:not(:has(.tick)) {
+    padding-left: 0;
+  }
+}
+/* A save whose line isn't open: one quiet card for each */
+.save-apart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8) var(--spacing-16);
+  padding: var(--spacing-12) var(--spacing-16);
+}
+.save-apart > * {
+  margin: 0;
+}
+.save-apart__title {
+  font-size: 18px;
+}
+.save-apart .item-end {
+  flex: 1 1 36ch;
+  padding: var(--spacing-8) var(--spacing-12);
+}
+.save-apart .item-buttons {
+  margin-left: auto;
+}
+/* Filing receipts: the receipt as tall as the window allows, and beside it what is asked about it, which stays in sight
+   while a long receipt is read */
+.receipts > .notice {
+  margin-bottom: var(--spacing-16);
+}
+.receipts .receipts__title {
+  margin-bottom: var(--spacing-16);
+  font-size: var(--text-stat);
+  font-variant-numeric: lining-nums;
+}
+.filing {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(320px, 5fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--spacing-8) var(--spacing-32);
+  align-items: start;
+}
+.filing__side {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.filing__receipt {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+  min-height: 420px;
+  border: 1px solid var(--rule-hairline);
+  background: var(--surface-card);
+}
+/* Whatever room the notice under the pages leaves: both can be there */
+.filing__pages {
+  flex: 1 1 0;
+  overflow-y: auto;
+}
+.filing__pages[hidden] {
+  display: none;
+}
+.filing__pages:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.filing__pages img {
+  display: block;
+  width: 100%;
+}
+.filing__pages img + img {
+  border-top: 1px solid var(--rule-brass);
+}
+.filing__problem {
+  display: grid;
+  justify-items: start;
+  padding: var(--spacing-24);
+}
+.filing__pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-16);
+  margin: 0;
+  font-size: var(--text-small);
+}
+.filing__front {
+  display: grid;
+  gap: var(--spacing-16);
+}
+.filing__front p {
+  margin: 0;
+}
+/* Beside the notice's arrow */
+.filing__back p:first-child {
+  display: inline;
+}
+.filing__back p + p {
+  margin-top: var(--spacing-4);
+}
+.bank-lines {
+  display: grid;
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A strip of the month's page, with its double brass line after the date */
+.bank-line {
+  display: grid;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16) var(--spacing-20);
+}
+.bank-line__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-16);
+}
+.bank-line__row > :first-child {
+  padding-right: var(--spacing-16);
+  border-right: 3px double var(--rule-brass);
+}
+.bank-line__vendor {
+  flex: 1 1 8ch;
+  color: var(--text-heading);
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+}
+.bank-line__amount {
+  font-size: 20px;
+}
+.bank-line__pick {
+  justify-self: start;
+}
+/* The other lines it may go on, and the search for one */
+.line-choice {
+  display: grid;
+  gap: var(--spacing-12);
+}
+/* How the search goes. Its line is kept while it says nothing, so that nothing moves, and a screen reader says only what is put into a region that is there. */
+.line-choice > p {
+  min-height: 1lh;
+}
+/* What filing does: there to check, and quieter than the bank line */
+.filing__facts {
+  display: grid;
+  gap: var(--spacing-12);
+  margin: 0;
+  font-size: var(--text-small);
+}
+.filing__facts > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+}
+.filing__facts dd {
+  grid-column: 2;
+  margin: 0;
+}
+.filing__reason {
+  display: grid;
+  gap: var(--spacing-8);
+}
+.filing__check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+  cursor: pointer;
+}
+.filing__check input {
+  accent-color: var(--color-riding-green);
+}
+.filing__check input:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.filing__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+.filing__buttons .btn {
+  flex: 1 1 auto;
+  padding: var(--spacing-12) var(--spacing-20);
+}
+.filing__buttons .btn--primary {
+  flex-grow: 2;
+}
+/* What became of the last one: quiet, since the next receipt is the one to look at */
+.filing__last:not(:empty) {
+  margin-top: var(--spacing-24);
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--rule-brass);
+}
+.filing__last > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-12);
+  margin: 0;
+}
+/* Those still being saved: a line that opens the list */
+.filing__saving + p {
+  margin-top: var(--spacing-12);
+}
+.filing__saving ul {
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.filing__saving li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-16);
+  padding: var(--spacing-8) 0;
+  border-top: 1px solid var(--rule-hairline);
+}
+.filing-end {
+  max-width: 640px;
+  padding: var(--spacing-40);
+}
+.filing-end p {
+  margin: var(--spacing-8) 0 var(--spacing-20);
+}
+.filing-end p:last-child {
+  margin-bottom: 0;
+}
+.filing-end + .filing__last {
+  max-width: 640px;
+}
+/* Filing it on the Cash tab: what it reads as to correct, then the line it goes on */
+.cash-card {
+  display: grid;
+  gap: var(--spacing-16);
+}
+.cash-card__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: start;
+  gap: var(--spacing-12) var(--spacing-20);
+}
+.cash-card__field {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.cash-card__field--wide {
+  grid-column: 1 / -1;
+}
+.cash-card__plan {
+  display: grid;
+  gap: var(--spacing-12);
+}
+/* Of values that are not in the fields any more */
+.cash-card__plan--old {
+  opacity: 0.6;
+}
+.cash-card__says {
+  min-height: 1lh;
+  color: var(--text-heading);
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+}
+/* The way to the older receipts, and back */
+.filing-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8) var(--spacing-20);
+  margin-top: var(--spacing-24);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--rule-brass);
+}
+.filing-other p {
+  margin: 0;
+}
+@media (max-width: 1020px) {
+  .filing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filing__side {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .filing__receipt {
+    height: 50vh;
+    min-height: 280px;
+  }
+  .filing__pdfs {
+    grid-row: 2;
+    margin-bottom: var(--spacing-12);
+  }
+  .filing-end {
+    padding: var(--spacing-24);
+  }
+}
+
+/* The month's closed items, folded under its page */
+.closed-items {
+  padding: var(--spacing-16);
+}
+.closed-items__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--spacing-12);
+}
+.closed-items__title {
+  font-size: var(--text-body);
+}
+.closed-items > :not(:first-child) {
+  margin-top: var(--spacing-12);
+}
+.closed-items .table td {
+  vertical-align: top;
+}
+/* Wide enough for the admin's address on a line of its own */
+.closed-items .table th:nth-child(3) {
+  width: 25%;
+}
+
+/* The Rules page: an address book. Its three lists are the tabs on its edge, and the letters run down its margin. */
+.rule-lists {
+  gap: 0 var(--spacing-32);
+  padding: 0 var(--spacing-20);
+}
+.rule-lists__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+  text-decoration: none;
+}
+.rule-lists__tab[aria-pressed="false"]:hover {
+  text-decoration: underline;
+}
+.rule-lists__tab .tag {
+  align-self: center;
+}
+.rule-lists__count,
+.rule-book__count {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+.rule-book {
+  padding: 0;
+}
+.rule-book__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12) var(--spacing-20);
+  padding: var(--spacing-16) var(--spacing-20);
+}
+.rule-book__says {
+  flex: 1 1 36ch;
+  margin: 0;
+  color: var(--text-muted);
+}
+.rule-book__head:has(.rule-book__search) .rule-book__says {
+  flex-basis: 100%;
+}
+.rule-book__search {
+  flex: 0 1 320px;
+  background: var(--surface-canvas);
+}
+.rule-book__search input {
+  min-width: 0;
+}
+/* Show All, beside it, clears it */
+.rule-book__search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.rule-book__count {
+  display: inline-flex;
+  gap: var(--spacing-12);
+}
+.rule-book__add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  margin-left: auto;
+}
+.rule-book__fix,
+.rule-book__empty {
+  margin: 0 var(--spacing-20) var(--spacing-16);
+}
+.rule-book__fix {
+  background: var(--surface-canvas);
+}
+/* A new rule's form, and a rule that isn't on the list: on the page's own paper, above the names */
+.rule-book__apart {
+  padding: var(--spacing-16) var(--spacing-20);
+  border-top: 1px solid var(--rule-hairline);
+  background: var(--surface-canvas);
+}
+.rule-book__name {
+  margin: 0 0 var(--spacing-8);
+  font-size: 18px;
+}
+.rule-table {
+  table-layout: fixed;
+  border-top: 1px solid var(--rule-hairline);
+}
+.rule-table th,
+.rule-table td {
+  padding: 7px var(--spacing-12);
+  vertical-align: baseline;
+}
+.rule-table tbody:last-child > tr:last-child > td {
+  border-bottom: 0;
+}
+.rule-table .rule-table__mark {
+  width: 52px;
+  padding-right: var(--spacing-8);
+  border-right: 3px double var(--rule-brass);
+  border-bottom-color: transparent;
+  color: var(--text-heading);
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+}
+.rule-table__under > td:first-child {
+  border-right: 3px double var(--rule-brass);
+  border-bottom-color: transparent;
+}
+.rule-table .rule-table__opener {
+  width: 92px;
+  padding-right: var(--spacing-20);
+  text-align: right;
+  white-space: nowrap;
+}
+.rule-table--vendors th:nth-child(2) {
+  width: 24%;
+}
+.rule-table--vendors th:nth-child(3) {
+  width: 28%;
+}
+.rule-table--vendors th:nth-child(4) {
+  width: 18%;
+}
+@media (max-width: 900px) {
+  .rule-table--vendors th:nth-child(2) {
+    width: 21%;
+  }
+  .rule-table--vendors th:nth-child(3) {
+    width: 26%;
+  }
+}
+.rule-table__opens {
+  cursor: pointer;
+}
+.rule-table__off {
+  color: var(--text-muted);
+}
+/* A rule and what stands under it are one entry */
+.table tbody tr.rule-table__more > td {
+  border-bottom-color: transparent;
+}
+.table tbody tr.rule-table__under:hover {
+  background: none;
+}
+.rule-table__under > td {
+  padding-top: 0;
+}
+.table tbody tr.rule-table__opened,
+.table tbody tr.rule-table__open,
+.table tbody tr.rule-table__open:hover {
+  background: var(--surface-highlight);
+}
+.table tbody tr.rule-table__open > td:last-child {
+  padding: var(--spacing-8) var(--spacing-20) var(--spacing-16) var(--spacing-12);
+}
+.rule-problem {
+  margin: 0;
+  padding: var(--spacing-8) var(--spacing-12);
+  font-size: var(--text-small);
+}
+.rule-table__under .rule-problem {
+  background: var(--surface-canvas);
+}
+.rule-panel,
+.rule-form {
+  display: grid;
+  gap: var(--spacing-12);
+}
+.rule-panel p {
+  margin: 0;
+}
+.rule-panel .item-end {
+  padding: var(--spacing-8) var(--spacing-12);
+}
+.rule-panel .item-step {
+  display: grid;
+  gap: var(--spacing-8);
+  max-width: 88ch;
+  margin: 0;
+}
+.rule-panel .item-step .undo-box__title,
+.rule-panel .item-step .undo-list {
+  margin: 0;
+}
+.rule-form__title {
+  margin: 0;
+  font-size: 18px;
+}
+.rule-form__title:focus {
+  outline: none;
+}
+.rule-form__title:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+.rule-form__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--spacing-12) var(--spacing-20);
+  align-items: start;
+}
+.rule-form__text {
+  background: var(--surface-canvas);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+}
+.rule-book .combo__input {
+  background: var(--surface-canvas);
+}
+.rule-book__apart .input {
+  background: var(--surface-card);
+}
+/* What saving will do, said as plainly as what it did */
+.rule-form__effect {
+  color: var(--text-heading);
+  font-size: 18px;
+}
+.rule-form__effect:empty,
+.rule-form__why:empty {
+  display: none;
+}
+.rule-form__off {
+  margin-left: auto;
+}
+/* Why a field can't be saved as it is */
+.field-refusal {
+  margin: 0;
+  color: var(--text-heading);
+  font-size: var(--text-small);
+}
+.field-refusal::before {
+  content: "→ ";
+}
+.input[aria-invalid="true"] {
+  border-color: var(--color-chocolate-leather);
+}
+/* Too narrow for five columns: the name with its button, then the bank text, then what the rule gives */
+@media (max-width: 700px) {
+  .rule-table thead {
+    display: none;
+  }
+  .rule-table,
+  .rule-table tbody {
+    display: block;
+  }
+  .rule-table tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+  .rule-table tr.rule-table__more {
+    border-bottom: 0;
+  }
+  .rule-table tbody tr > td {
+    grid-column: 2;
+    width: auto;
+    padding: 0 var(--spacing-12) var(--spacing-4);
+    border-bottom: 0;
+  }
+  .rule-table tbody tr > td:empty {
+    display: none;
+  }
+  .rule-table tbody tr > td:nth-child(2),
+  .rule-table tbody tr > td:nth-child(2):empty + td {
+    padding-top: var(--spacing-8);
+  }
+  .rule-table tbody tr > td.rule-table__mark,
+  .rule-table tbody tr.rule-table__under > td:first-child {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    width: auto;
+    padding: var(--spacing-12) var(--spacing-4);
+  }
+  .rule-table tbody tr > td.rule-table__opener {
+    grid-column: 3;
+    grid-row: 1;
+    width: auto;
+    padding: var(--spacing-8) var(--spacing-16) 0 0;
+  }
+  /* A vendor and a tag need no label of their own. A credit rule goes by either of two texts, so its label says which. */
+  .rule-table--credits tbody tr > td[data-label]::before,
+  .rule-table tbody tr > td[data-label]:nth-child(n + 3)::before {
+    content: attr(data-label) " ";
+    margin-right: var(--spacing-4);
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+  .rule-table tbody tr.rule-table__under > td:last-child {
+    grid-column: 2 / -1;
+    padding: var(--spacing-4) var(--spacing-16) var(--spacing-16) var(--spacing-12);
+  }
+  .rule-table .rule-table__last > td:nth-child(3) {
+    padding-bottom: var(--spacing-12);
+  }
+  .rule-book__search {
+    flex-basis: 100%;
+  }
+  .rule-lists {
+    gap: 0 var(--spacing-20);
+    padding: 0 var(--spacing-4);
+  }
+}
+
+/* An opened line of Run History: the line is marked, and its changes sit in the row under it. That row has no hover of
+   its own, since each change in it has one, and it fills the width when the table stacks. */
+.table tbody tr:has(+ .run-details) {
+  background: var(--surface-highlight);
+}
+.table tbody tr.run-details:hover {
+  background: none;
+}
+.run-details > td::before {
+  content: none;
+}
+.run-details > td > div {
+  flex: 1;
+  min-width: 0;
+}
+/* An open undo: under the button or the change it is about, on the page's own paper so it stands apart from the card */
+.undo-box {
+  margin: var(--spacing-8) 0 var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-20);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-canvas);
+}
+.run-details .undo-box {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.undo-box__title {
+  margin: 0 0 var(--spacing-8);
+  font-size: 20px;
+  line-height: var(--leading-card-title);
+}
+.undo-box__title:focus,
+.undo-box__result:focus,
+.undo-run__title:focus,
+.undo-home:focus {
+  outline: none;
+}
+.undo-box__title:focus-visible,
+.undo-box__result:focus-visible,
+.undo-run__title:focus-visible,
+.undo-home:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+.undo-box__actions {
+  margin: var(--spacing-16) 0 0;
+}
+.undo-box > :last-child {
+  margin-bottom: 0;
+}
+.undo-list {
+  max-width: 88ch;
+  margin-top: var(--spacing-12);
+}
+.undo-list__heading {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-regular);
+}
+.undo-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.undo-list li {
+  padding: var(--spacing-8) 0;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+.undo-list li .month-note {
+  margin-top: 0;
+}
+/* A change's own Undo, at the end of its line */
+.undo-cell {
+  text-align: right;
+}
+.undo-link {
+  white-space: nowrap;
+}
+.undo-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.undo-run__actions {
+  margin: var(--spacing-12) 0 0;
+}
+/* Stacked, a line with nothing to undo has no empty line at its end */
+@media (max-width: 700px) {
+  .table--stack .undo-cell:empty {
+    display: none;
+  }
+}
+/* Column heads over numbers read as every other head: caps serif labels, never broken inside a word */
+.table th.num {
+  font-family: var(--font-serif);
+  font-size: var(--text-label);
+}
+.table th {
+  overflow-wrap: normal;
+}
+.table td.num {
+  white-space: nowrap;
+}
+
+/* Quit: at the foot of the sidebar, quiet, as a nav item drawn as a button */
+.sidebar__quit {
+  margin-top: auto;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid color-mix(in srgb, var(--color-muted-brass) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-on-nav-muted);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar__quit:hover {
+  color: var(--text-on-nav);
+}
+.sidebar__quit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sidebar__quit:focus-visible {
+  outline: 2px solid var(--color-muted-brass);
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .sidebar__quit {
+    margin-top: 0;
+    margin-left: auto;
+    padding: var(--spacing-4) var(--spacing-8);
+    font-size: var(--text-small);
+  }
+}
+
+/* The update notice: what this launch's update fixed, with Dismiss beside it */
+.update-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+.update-notice::before {
+  content: none;
+}
+.update-notice__text {
+  flex: 1 1 36ch;
+}
+.update-notice__text > p:first-child::before {
+  content: "→ ";
+}
+.update-notice__version {
+  margin: var(--spacing-8) 0 var(--spacing-4);
+  color: var(--text-muted);
+}
+.update-notice__notes {
+  margin: 0;
+  padding-left: var(--spacing-20);
+  color: var(--text-primary);
+}
+.update-notice__notes li + li {
+  margin-top: var(--spacing-4);
+}
+
+/* The stopped page: after Quit or the idle stop, in place of the screens */
+.stopped {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-16);
+}
+.stopped__card {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-12);
+  width: min(440px, 100%);
+  padding: var(--spacing-40) var(--spacing-32);
+  text-align: center;
+}
+.stopped__card .crest-mark,
+.setup__card .crest-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--rule-brass);
+  border-radius: var(--radius-pill);
+  color: var(--text-heading);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+.stopped__card p {
+  margin: 0;
+}
+
+/* First run: one card at a time, in place of the screens, as the stopped page is */
+.setup {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-16);
+}
+.setup__card {
+  display: grid;
+  gap: var(--spacing-12);
+  width: min(600px, 100%);
+  padding: var(--spacing-40) var(--spacing-32);
+}
+.setup__card .crest-mark {
+  justify-self: center;
+}
+.setup__card .card-title {
+  text-align: center;
+}
+.setup__card p {
+  margin: 0;
+}
+.setup__pick {
+  display: grid;
+  gap: var(--spacing-8);
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.setup__pick legend {
+  margin-bottom: var(--spacing-8);
+  color: var(--text-muted);
+}
+.setup__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.setup__choice:has(input:checked) {
+  border-color: var(--color-riding-green);
+  background: var(--surface-highlight);
+}
+.setup__choice input {
+  margin-top: var(--spacing-4);
+  accent-color: var(--color-riding-green);
+}
+.setup__choice input:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 2px;
+}
+.setup__choice-text {
+  display: grid;
+  gap: var(--spacing-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.setup__mark {
+  margin-left: var(--spacing-8);
+  vertical-align: 2px;
+}
+.setup__problem {
+  margin-top: var(--spacing-8);
+}
+.setup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-12);
+}
+@media (max-width: 900px) {
+  .setup__card {
+    padding: var(--spacing-24) var(--spacing-16);
+  }
+}
+
+/* Bank Import. Its heading takes the focus when a click changed what is under it. */
+.import-title:focus {
+  outline: none;
+}
+.import-title:focus-visible {
+  outline: 2px solid var(--color-classic-navy);
+  outline-offset: 4px;
+}
+.import-actions {
+  align-items: center;
+  margin: var(--spacing-20) 0 0;
+}
+/* The three things to do, side by side, each under a brass rule */
+.import-how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--spacing-16) var(--spacing-32);
+  margin: var(--spacing-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.import-how li {
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--rule-brass);
+}
+.import-how h3 {
+  margin: 0 0 var(--spacing-4);
+}
+.import-how p {
+  margin: 0;
+}
+/* The file, by its name, its dates and its account */
+.import-file > * {
+  margin: 0;
+}
+.import-file__name {
+  margin-top: var(--spacing-8);
+}
+.import-file__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-24);
+  margin-top: var(--spacing-4);
+  color: var(--text-muted);
+}
+.import-file__says {
+  margin-top: var(--spacing-20);
+  color: var(--text-heading);
+  font-size: 20px;
+  line-height: var(--leading-card-title);
+}
+.import-file > .import-actions {
+  margin-top: var(--spacing-20);
+}
+.import-file__kept {
+  margin-top: var(--spacing-4);
+}
+.import-file > .import-refused,
+.import-file > .import-reason {
+  margin-top: var(--spacing-16);
+}
+.import-support {
+  margin-top: var(--spacing-12);
+}
+.import-notes {
+  max-width: 88ch;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--rule-brass);
+  list-style: none;
+}
+.import-notes li {
+  padding: var(--spacing-8) var(--spacing-16);
+}
+.import-notes li + li {
+  border-top: 1px solid var(--rule-hairline);
+}
+/* An import that stopped, with what became of its rows in each month */
+.import-file > .import-stopped {
+  margin-top: var(--spacing-20);
+}
+.import-stopped > h3 {
+  margin: 0 0 var(--spacing-8);
+}
+.import-look {
+  max-width: 72ch;
+  margin: 0 0 var(--spacing-12);
+}
+/* Too narrow for three tiles side by side: each is a line of its own, with its number at the end, and the file's name fits
+   on one line */
+@media (max-width: 520px) {
+  .import-page .counts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-8);
+  }
+  .import-page .count {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--spacing-16);
+    padding-block: var(--spacing-12);
+  }
+  .import-page .count .stat__value {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+  .import-file__name {
+    font-size: 20px;
+  }
+}
+/* The new rows. The four columns beside Vendor take 484px, and the rows stack as soon as Vendor would get less than 180px.
+   It goes by the space there is, not by the window: the sidebar takes 248px of it from 901px on. */
+.import-rows {
+  container-type: inline-size;
+}
+.import-month {
+  width: 120px;
+}
+.import-category {
+  width: 144px;
+}
+.import-amount {
+  width: 112px;
+}
+.ledger .table tr > .import-amount {
+  padding-right: var(--spacing-16);
+}
+/* Import, with what it does and can't undo beside it, at the end of the rows */
+.import-confirm {
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--rule-brass);
+}
+.import-confirm__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+.import-confirm__words {
+  flex: 1 1 40ch;
+  max-width: 72ch;
+}
+.import-confirm__words p {
+  margin: 0;
+}
+.import-confirm__words > :first-child,
+.import-reason {
+  color: var(--text-heading);
+}
+.import-confirm__row .import-actions {
+  margin: 0;
+}
+/* The vendor and the amount, then the date, month and Category under them. They read for themselves, so their heads are
+   only spoken. */
+@container (max-width: 720px) {
+  .import-rows .ledger thead {
+    display: none;
+  }
+  .import-rows .ledger .table,
+  .import-rows .ledger .table tbody {
+    display: block;
+  }
+  .import-rows .ledger .table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-4) var(--spacing-12);
+    padding: var(--spacing-12) var(--spacing-16);
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+  .import-rows .ledger .table tbody > tr:last-child {
+    border-bottom: 0;
+  }
+  .import-rows .ledger .table tbody tr > td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .import-rows .ledger .table tbody tr > td.ledger__line {
+    order: -2;
+    flex: 1 1 calc(100% - 9rem);
+  }
+  .import-rows .ledger .table tbody tr > td.ledger__amount {
+    order: -1;
+    min-width: 5.5rem;
+  }
+  .import-rows .ledger__head {
+    display: inline;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .import-rows .month-note {
+    display: inline;
+    margin-left: var(--spacing-8);
+  }
+}
+
+/* A month of a finished year that is open for changes: its button, and the confirm on a card in the button's place */
+.year__open {
+  color: var(--text-heading);
+  font-size: var(--text-small);
+}
+.month-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8) var(--spacing-16);
+}
+.month-step p {
+  max-width: 72ch;
+  margin: var(--spacing-12) 0 0;
+}
+.month-step ul {
+  margin: var(--spacing-8) 0 0;
+  padding-left: var(--spacing-20);
+}
+.month-step li + li {
+  margin-top: var(--spacing-4);
+}
+.month-step .item-buttons {
+  margin-top: var(--spacing-20);
+}

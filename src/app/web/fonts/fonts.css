@@ -1,0 +1,20 @@
+/* The screens' fonts, shipped with the app so the admin's browser never contacts Google.
+   Latin subset, weight 400 upright only: the stylesheets use no other weight and no italic.
+   From @fontsource/eb-garamond 5.3.0 and @fontsource/inter 5.3.0, under the SIL Open Font License 1.1
+   (OFL-EB-Garamond.txt, OFL-Inter.txt). */
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./inter-latin-400-normal.woff2") format("woff2");
+}

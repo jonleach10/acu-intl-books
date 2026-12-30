@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "729-half-filed-and-reported",
+      "setup": "receipts-half-filed",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "This one is filed in part." },
+        { "do": "expectText", "text": "Finish Filing" },
+        { "do": "shot", "name": "729-half-filed" },
+        { "do": "click", "role": "link", "name": "Report a Problem: Filing a receipt stopped half way" },
+        { "do": "expectText", "text": "Put this problem in the report" },
+        { "do": "expectText", "text": "Filing a receipt stopped half way" },
+        { "do": "click", "role": "button", "name": "Show the Report" },
+        { "do": "expectText", "text": "The report is ready to send." },
+        { "do": "expectText", "text": "Where: Filing a receipt" },
+        { "do": "expectText", "text": "Outcome: failed" },
+        { "do": "shot", "name": "729-its-report" }
+      ]
+    },
+    {
+      "name": "729-never-filed",
+      "setup": "receipts-save-fails",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "This wasn't filed:" },
+        { "do": "expectText", "text": "Report a Problem" },
+        { "do": "shot", "name": "729-never-filed" },
+        { "do": "click", "role": "link", "name": "Report a Problem: Filing a receipt didn't work" },
+        { "do": "expectText", "text": "Put this problem in the report" },
+        { "do": "shot", "name": "729-never-filed-reported" }
+      ]
+    }
+  ]
+}

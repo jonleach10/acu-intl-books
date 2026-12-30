@@ -1,0 +1,62 @@
+{
+  "name": "acu-intl-books",
+  "displayName": "ACU Int'l Books",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Keeps a program's finance sheet complete: its bank lines, their categories and their receipts.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "auth": "tsx scripts/auth.ts",
+    "tool-setup": "tsx src/tools/tool-setup/index.ts",
+    "sandbox:run": "node --import tsx src/sandbox/index.ts",
+    "sandbox:shots": "node --import tsx src/sandbox/shots/index.ts",
+    "demo:setup": "tsx scripts/demo-setup/index.ts",
+    "app": "tsx src/app/server/index.ts",
+    "app:build": "vite build",
+    "app:build-server": "vite build --config vite.server.config.ts",
+    "release": "tsx scripts/release/index.ts",
+    "ci:scope": "tsx scripts/ci-scope-step.ts",
+    "arch:report": "tsx scripts/arch-report/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --incremental --tsBuildInfoFile .typecheck/$(git hash-object tsconfig.json)/root.tsbuildinfo && tsc -p src/app/web --incremental --tsBuildInfoFile .typecheck/$(git hash-object src/app/web/tsconfig.json)/web.tsbuildinfo",
+    "typecheck:cold": "rm -rf .typecheck && npm run typecheck",
+    "lint": "eslint . --cache --cache-strategy content --cache-location .lint/",
+    "lint:cold": "rm -rf .lint && npm run lint",
+    "format": "prettier --write .",
+    "guard": "node --import tsx scripts/guard/index.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.8",
+    "google-auth-library": "^11.3.1",
+    "googleapis": "^188.0.0",
+    "hono": "^4.13.18",
+    "pdf-lib": "1.17.1",
+    "playwright": "^1.64.1",
+    "unpdf": "1.8.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.8",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "csv-parse": "^7.0.3",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "jsdom": "30.1.3",
+    "prettier": "^3.9.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.0.5"
+  }
+}

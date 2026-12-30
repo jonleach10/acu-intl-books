@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "673-listed-once",
+      "setup": "receipts-to-place",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "More than one bank line fits." },
+        { "do": "shot", "name": "673-before-the-search" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "15.31" },
+        { "do": "expectText", "text": "2 bank lines fit. 2 of them are above." },
+        { "do": "shot", "name": "673-listed-once" },
+        { "do": "click", "role": "button", "name": "Pick This Line: Beispiel Drogerie, 27.10.2026, €15.31" },
+        { "do": "expectText", "text": "This bank line is ready. Click Yes, File It to file the receipt." },
+        { "do": "shot", "name": "673-picked-line-is-ready" }
+      ]
+    },
+    {
+      "name": "673-how-many-fit",
+      "setup": "receipts-to-place",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "More than one bank line fits." },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "Search by the date, the shop or the amount you can see." },
+        { "do": "shot", "name": "673-nothing-typed" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "22.10" },
+        { "do": "expectText", "text": "3 bank lines fit." },
+        { "do": "shot", "name": "673-how-many-fit" }
+      ]
+    },
+    {
+      "name": "673-money-in-is-asked-about",
+      "setup": "receipts-money-in",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "Search by the date, the shop or the amount you can see." },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "18.10" },
+        { "do": "click", "role": "button", "name": "Pick This Line: Beispiel Drogerie, 18.10.2026, +€14.27" },
+        { "do": "expectText", "text": "This bank line is money in." },
+        { "do": "expectText", "text": "Look at the receipt first: This bank line is money in." },
+        { "do": "shot", "name": "673-money-in-is-asked-about" },
+        { "do": "click", "role": "checkbox", "name": "I looked: it's for money in" },
+        { "do": "expectText", "text": "This bank line is ready. Click Yes, File It to file the receipt." },
+        { "do": "shot", "name": "673-money-in-looked-at" },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "Filed: Beispiel Drogerie, 18.10.2026, +€14.27" },
+        { "do": "shot", "name": "673-money-in-filed" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "668-one-missing-and-one-slow",
+      "setup": "receipts-slow-and-missing",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "This receipt can't be shown here, so it can't be filed here." },
+        {
+          "do": "expectText",
+          "text": "This receipt couldn't be fetched from Google Drive. The next run tries again."
+        },
+        { "do": "shot", "name": "668-couldnt-be-fetched" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        {
+          "do": "expectText",
+          "text": "This receipt is taking a long time to read. Try again in a moment."
+        },
+        { "do": "expectText", "text": "Its bank line shows here once the receipt is read." },
+        { "do": "shot", "name": "668-still-being-read" }
+      ]
+    }
+  ]
+}

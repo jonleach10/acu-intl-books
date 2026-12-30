@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "683-two-folders",
+      "setup": "receipts-two-folders",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "expectText", "text": "October 2026 has two folders in Google Drive." },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "shot", "name": "683-two-folders-told" },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "Filed: Beispiel Drogerie, 08.10.2026, €11.23" },
+        { "do": "shot", "name": "683-filed-with-two-folders" }
+      ]
+    },
+    {
+      "name": "683-date-in-another-month",
+      "setup": "receipts-date-mistyped",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "11.23" },
+        { "do": "click", "role": "button", "name": "Pick This Line: Beispiel Drogerie, 08.09.2026, €11.23" },
+        { "do": "expectText", "text": "This bank line is in October 2026, but its date is 08.09.2026." },
+        { "do": "expectText", "text": "Look at the bank line's date first." },
+        { "do": "shot", "name": "683-date-in-another-month" },
+        { "do": "click", "role": "checkbox", "name": "I looked: this is right" },
+        { "do": "expectText", "text": "This bank line is ready. Click Yes, File It to file the receipt." },
+        { "do": "shot", "name": "683-date-said-to-be-right" }
+      ]
+    },
+    {
+      "name": "683-date-in-a-year-not-open",
+      "setup": "receipts-date-mistyped",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "fill", "role": "searchbox", "name": "Vendor, date or amount", "text": "21.60" },
+        { "do": "click", "role": "button", "name": "Pick This Line: Muster Café, 10.10.2025, €21.60" },
+        { "do": "expectText", "text": "Ask support to correct the date." },
+        { "do": "shot", "name": "683-date-in-a-year-not-open" }
+      ]
+    }
+  ]
+}

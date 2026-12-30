@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "672-month-done-with-old-receipts",
+      "setup": "receipts-old-month-done",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "expectText", "text": "Each month's bank lines on the test copy" },
+        { "do": "expectText", "text": "September 2026" },
+        { "do": "shot", "name": "672-months-done" },
+        { "do": "click", "role": "button", "name": "September 2026" },
+        {
+          "do": "expectText",
+          "text": "2 older receipts have no bank line. They stay in Receipts, and don't hold September 2026 open."
+        },
+        { "do": "expectText", "text": "Scan from 14.03.2026" },
+        { "do": "shot", "name": "672-month-done-with-old-receipts" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "click", "role": "button", "name": "Go Through Older Ones" },
+        { "do": "expectText", "text": "Older receipts: 2 to go" },
+        { "do": "shot", "name": "672-still-in-the-older-pile" }
+      ]
+    }
+  ]
+}

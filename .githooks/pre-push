@@ -1,0 +1,11 @@
+#!/bin/sh
+# The real-data guard on every pushed range and its commit messages. It runs the guard beside this hook, whatever
+# folder git runs in. git hands the refs on stdin, which exec passes on. See scripts/guard/hook.ts. Node runs it with
+# tsx's loader, not the tsx command, which opens a local socket a sandboxed session refuses.
+root="$(cd "$(dirname "$0")/.." && pwd)" || exit 2
+loader="$root/node_modules/tsx/dist/loader.mjs"
+if [ ! -f "$loader" ]; then
+  echo "The real-data guard can't run, so git stops: $loader is missing. Run npm ci in $root." >&2
+  exit 2
+fi
+exec node --import "$loader" "$root/scripts/guard/hook.ts" pre-push "$@"

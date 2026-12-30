@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "736-undo-before-finish",
+      "setup": "receipts-half-filed",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "It's Something Else" },
+        { "do": "click", "role": "button", "name": "Not a Receipt" },
+        { "do": "expectText", "text": "This one is set aside in part." },
+        { "do": "click", "role": "link", "name": "Runs" },
+        { "do": "expectText", "text": "Run History" },
+        { "do": "click", "role": "button", "name": "Moved Scan of 07.10.2026.pdf to Not business" },
+        { "do": "click", "role": "button", "name": "Undo: Moved Scan of 07.10.2026.pdf to Not business" },
+        { "do": "expectText", "text": "leaves its needs-attention item open" },
+        { "do": "shot", "name": "736-preview-before-finish" },
+        { "do": "click", "role": "button", "name": "Undo Change" },
+        { "do": "expectText", "text": "Undid 1 change" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "shot", "name": "736-back-before-finish" }
+      ]
+    },
+    {
+      "name": "736-undo-after-finish",
+      "setup": "receipts-half-filed",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "It's Something Else" },
+        { "do": "click", "role": "button", "name": "Not a Receipt" },
+        { "do": "expectText", "text": "This one is set aside in part." },
+        { "do": "click", "role": "button", "name": "Finish" },
+        { "do": "expectText", "text": "To undo it, open the Runs page." },
+        { "do": "click", "role": "link", "name": "Runs" },
+        { "do": "expectText", "text": "Run History" },
+        { "do": "click", "role": "button", "name": "Moved Scan of 07.10.2026.pdf to Not business" },
+        { "do": "click", "role": "button", "name": "Undo: Moved Scan of 07.10.2026.pdf to Not business" },
+        { "do": "expectText", "text": "reopens what it closed" },
+        { "do": "shot", "name": "736-preview-after-finish" },
+        { "do": "click", "role": "button", "name": "Undo Change" },
+        { "do": "expectText", "text": "Undid 1 change" },
+        { "do": "shot", "name": "736-undone-after-finish" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "shot", "name": "736-back-after-finish" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "name": "629-receipts-waiting",
+      "setup": "receipts-to-file",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "expectText", "text": "3 receipts need you" },
+        { "do": "shot", "name": "629-months-with-receipts-waiting" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "expectText", "text": "The amount, the date and the vendor are on the receipt." },
+        { "do": "expectText", "text": "Receipt, paid by card" },
+        { "do": "expectText", "text": "(10) October 2026 Receipts" },
+        { "do": "expectText", "text": "Beispiel Drogerie_€11.23_08.10.2026.pdf" },
+        { "do": "expectText", "text": "Yes, File It" },
+        { "do": "shot", "name": "629-receipt-with-an-offer" }
+      ]
+    },
+    {
+      "name": "629-filed-by-a-click",
+      "setup": "receipts-to-file",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "3 receipts to go" },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "2 receipts to go" },
+        { "do": "expectText", "text": "Muster Café" },
+        { "do": "expectText", "text": "Filed: Beispiel Drogerie, 08.10.2026, €11.23" },
+        { "do": "expectText", "text": "Say why the amounts differ first." },
+        { "do": "shot", "name": "629-filed-with-the-next-one-there" }
+      ]
+    },
+    {
+      "name": "629-line-changed-since",
+      "setup": "receipts-line-changes",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "This wasn't filed: Something about this receipt changed since you looked." },
+        { "do": "expectText", "text": "Beispiel Drogerie Nord" },
+        { "do": "shot", "name": "629-line-as-it-is-now" },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "Filed: Beispiel Drogerie Nord, 08.10.2026, €11.23" },
+        { "do": "shot", "name": "629-changed-line-filed" }
+      ]
+    },
+    {
+      "name": "629-no-receipts",
+      "setup": "receipts-none",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "No receipts need you" },
+        { "do": "shot", "name": "629-no-receipts" }
+      ]
+    },
+    {
+      "name": "629-stopped-half-way",
+      "setup": "receipts-half-filed",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "This one is filed in part." },
+        { "do": "expectText", "text": "The receipt is on the bank line." },
+        { "do": "expectText", "text": "Its item on the Needs attention tab is still open." },
+        { "do": "shot", "name": "629-stopped-half-way" },
+        { "do": "click", "role": "button", "name": "Finish Filing" },
+        { "do": "expectText", "text": "To undo it, open the Runs page." },
+        { "do": "shot", "name": "629-finished-after-stopping" }
+      ]
+    },
+    {
+      "name": "629-finished-after-a-reload",
+      "setup": "receipts-half-filed",
+      "viewport": "mac",
+      "steps": [
+        { "do": "open" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "This looks like its bank line." },
+        { "do": "click", "role": "button", "name": "Yes, File It" },
+        { "do": "expectText", "text": "This one is filed in part." },
+        { "do": "open" },
+        { "do": "expectText", "text": "3 receipts need you" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "Muster Café" },
+        { "do": "click", "role": "button", "name": "Leave for Later" },
+        { "do": "expectText", "text": "It's on its bank line, and the rest of filing it isn't done." },
+        { "do": "click", "role": "link", "name": "Runs" },
+        { "do": "expectText", "text": "Run History" },
+        { "do": "click", "role": "link", "name": "Receipts" },
+        { "do": "expectText", "text": "It's on its bank line, and the rest of filing it isn't done." },
+        { "do": "shot", "name": "629-half-filed-after-a-reload" },
+        { "do": "click", "role": "button", "name": "Finish Filing" },
+        { "do": "expectText", "text": "To undo it, open the Runs page." },
+        { "do": "shot", "name": "629-finished-after-a-reload" }
+      ]
+    }
+  ]
+}
