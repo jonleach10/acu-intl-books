@@ -1,8 +1,9 @@
 // publishRelease on a fake git and a fake gh that keep what they hold, so each test can say what a failure leaves
-// behind. Nothing here starts git or gh, or reaches a network. Every name, repo and client is made up.
+// behind. Nothing here starts git or gh, or reaches a network. Every name, repo and client is made up, but the repo the
+// code itself names.
 
-import { existsSync } from "node:fs";
-import { basename } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { inspect } from "node:util";
 import { beforeEach, describe, expect, it } from "vitest";
 import { TermIndex } from "../scripts/guard/lists";
@@ -251,10 +252,20 @@ const LOOK_AT_DRAFT = `gh release view ${TAG} --repo github.com/${REPO} --json i
 /** What a tag with no release is: public, and gone on with by the next try. */
 const TAG_ALONE = `What is public of 0.3.0 now: the tag ${TAG}, with no release`;
 
-describe("with no releases repo named", () => {
-  it("is today's code: the constant is null, and publishing is refused before anything is asked or read", async () => {
-    expect(RELEASES_REPO).toBeNull();
-    expect(await refusal(RELEASES_REPO)).toMatch(/^No releases repo is set yet/);
+describe("the releases repo the code names", () => {
+  it("is the app's public repo, and the real install.sh downloads from it", async () => {
+    expect(RELEASES_REPO).toBe("jonleach10/acu-intl-books");
+    const url = `https://github.com/${RELEASES_REPO}.git`;
+    world.urls = { fetch: [url], push: [url] };
+    world.files["launcher/install.sh"] = readFileSync(join(import.meta.dirname, "../launcher/install.sh"), "utf8");
+
+    await publishRelease(RELEASES_REPO, ports);
+
+    expect(world.releases.at(-1)).toEqual({ tagName: TAG, isDraft: false });
+  });
+
+  it("with none named, publishing is refused before anything is asked or read", async () => {
+    expect(await refusal(null)).toMatch(/^No releases repo is set yet/);
     expect(calls).toEqual([]);
   });
 
