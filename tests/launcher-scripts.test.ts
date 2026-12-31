@@ -396,7 +396,11 @@ describe.skipIf(process.platform === "win32")("launcher scripts (#78, 78c)", { t
     const broken = await launch();
     expect(broken.code).not.toBe(0);
     expect(broken.out.startsWith(`${again}For support: The details are in ${appHome}/logs/launch.log\n`)).toBe(true);
-    expect(broken.out.split(again)).toHaveLength(2);
+    // Once with the Mac's own bash 3.2, which runs the script for the admin. Twice with GitHub's bash 5, which seems to
+    // run the ERR trap in the failing $(...) as well as in the script.
+    const bash = await run("bash", ["-c", 'echo "${BASH_VERSINFO[0]}"'], scriptEnv());
+    expect(["3", "5"]).toContain(bash.out.trim());
+    expect(broken.out.split(again).length - 1).toBe(bash.out.trim() === "3" ? 1 : 2);
     expect(readFileSync(join(LAUNCHER, "launcher.applescript"), "utf8")).toContain("ACU Int'l Books didn't open");
   });
 
